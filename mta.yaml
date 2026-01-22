@@ -1,0 +1,93 @@
+_schema-version: "3.2"
+ID: LRP_GD
+version: 0.0.1
+modules:
+- name: LRP_GD-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: LRP_GD-destination-service
+    parameters:
+      content-target: true
+  - name: LRP_GD_html_repo_host
+    parameters:
+      service-key:
+        name: LRP_GD_html_repo_host-key
+  - name: uaa_LRP_GD
+    parameters:
+      service-key:
+        name: uaa_LRP_GD-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: lrp_LRP_GD_html_repo_host
+          ServiceInstanceName: LRP_GD-html5-app-host-service
+          ServiceKeyName: LRP_GD_html_repo_host-key
+          sap.cloud.service: lrp
+        - Authentication: OAuth2UserTokenExchange
+          Name: lrp_uaa_LRP_GD
+          ServiceInstanceName: LRP_GD-xsuaa-service
+          ServiceKeyName: uaa_LRP_GD-key
+          sap.cloud.service: lrp
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: LRP_GD-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: LRP_GD_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - lrpgd.zip
+      name: lrpgd
+      target-path: resources/
+- name: lrpgd
+  type: html5
+  path: lrp_gd
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: LRP_GD-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: LRP_GD-destination-service
+    service-plan: lite
+- name: LRP_GD_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: LRP_GD-html5-app-host-service
+    service-plan: app-host
+- name: uaa_LRP_GD
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: LRP_GD-xsuaa-service
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
