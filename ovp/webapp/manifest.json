@@ -1,0 +1,237 @@
+{
+  "_version": "1.22.0",
+  "sap.app": {
+    "id": "ovp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:ovp",
+      "version": "1.20.0",
+      "toolsId": "9b9592bb-fed4-4c37-8737-32a3ca908159"
+    },
+    "dataSources": {
+      "sepmra_so_ana": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/sepmra_so_ana.xml",
+        "settings": {
+          "localUri": "annotations/sepmra_so_ana.xml"
+        }
+      },
+      "SEPMRA_SO_ANA": {
+        "uri": "/sap/opu/odata/sap/SEPMRA_SO_ANA/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "sepmra_so_ana"
+          ],
+          "localUri": "localService/sepmra_so_ana/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "NORTHWIND": {
+        "uri": "/v2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "northwind"
+          ],
+          "localUri": "localService/northwind/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "northwind": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/northwind.xml",
+        "settings": {
+          "localUri": "annotations/northwind.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.78.9",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ushell": {},
+        "sap.f": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ovp": {},
+        "sap.ui.rta": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ovp.i18n.i18n"
+        }
+      },
+      "sepmra_so_ana": {
+        "dataSource": "SEPMRA_SO_ANA",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "useBatch": false,
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      },
+      "northwind": {
+        "dataSource": "NORTHWIND",
+        "preload": true,
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "OneWay",
+          "defaultCountMode": "Request",
+          "refreshAfterChange": false,
+          "useBatch": false
+        }
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [],
+      "targets": {}
+    }
+  },
+  "sap.ovp": {
+    "globalFilterModel": "sepmra_so_ana",
+    "globalFilterEntitySet": "SEPMRA_C_ALP_Product",
+    "containerLayout": "resizable",
+    "enableLiveFilter": true,
+    "considerAnalyticalParameters": false,
+    "cards": {
+      "Products-SO": {
+        "model": "sepmra_so_ana",
+        "template": "sap.ovp.cards.list",
+        "settings": {
+          "title": "{{Products}}",
+          "subTitle": "{{SEPMRA_SO_ANA}}",
+          "entitySet": "SEPMRA_C_ALP_Product",
+          "listFlavor": "standard",
+          "listType": "extended",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem#LineItemSO",
+          "dataPointAnnotationPath": "com.sap.vocabularies.UI.v1.DataPoint#DataPointSO",
+          "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#SelectionVariantSO",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#PresentationVariantSO"
+        }
+      },
+      "Products-Northwind": {
+        "model": "northwind",
+        "template": "sap.ovp.cards.list",
+        "settings": {
+          "title": "{{Products}}",
+          "subTitle": "{{Northwind}}",
+          "entitySet": "Products",
+          "listFlavor": "standard",
+          "listType": "extended",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem#LineItemNorthwind"
+        }
+      },
+      "SalesOrder-SO": {
+        "model": "sepmra_so_ana",
+        "template": "sap.ovp.cards.list",
+        "settings": {
+          "title": "{{SalesOrder}}",
+          "subTitle": "{{SEPMRA_SO_ANA}}",
+          "entitySet": "SEPMRA_C_ALP_SalesOrder",
+          "listFlavor": "standard",
+          "listType": "condensed",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem#LineItem_SO",
+          "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#SelectionVariant_SO",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#PresentationVariant_SO"
+        }
+      },
+      "Users-SO": {
+        "model": "sepmra_so_ana",
+        "template": "sap.ovp.cards.stack",
+        "settings": {
+          "title": "{{Users}}",
+          "subTitle": "{{SEPMRA_SO_ANA}}",
+          "entitySet": "SEPMRA_C_ALP_User",
+          "listFlavor": "standard",
+          "listType": "condensed",
+          "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#Identification_SO",
+          "objectStreamCardsSettings": {
+            "annotationPath": "com.sap.vocabularies.UI.v1.Facets#Facets_SO"
+          }
+        }
+      },
+      "Customers-SO": {
+        "model": "sepmra_so_ana",
+        "template": "sap.ovp.cards.linklist",
+        "settings": {
+          "title": "{{Customers}}",
+          "subTitle": "{{SEPMRA_SO_ANA}}",
+          "entitySet": "SEPMRA_C_ALP_Customer",
+          "listFlavor": "standard",
+          "sortBy": "Customer",
+          "sortOrder": "descending",
+          "headerAnnotationPath": "com.sap.vocabularies.UI.v1.HeaderInfo#HeaderInfo_SO"
+        }
+      },
+      "Charts-SO": {
+        "model": "sepmra_so_ana",
+        "template": "sap.ovp.cards.charts.analytical",
+        "settings": {
+          "title": "{{Charts}}",
+          "subTitle": "{{SEPMRA_SO_ANA}}",
+          "entitySet": "SEPMRA_C_ALP_SlsOrdItemCube",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#Chart_SO",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#PresentationVariantChart_SO"
+        }
+      }
+    },
+    "chartSettings": {}
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "analytical"
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "OverViewPage"
+  }
+}
