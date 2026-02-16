@@ -1,0 +1,80 @@
+<mvc:View   controllerName="com.alfagroup.products.controller.Details"
+            xmlns="sap.m"
+            xmlns:uxap="sap.uxap"
+            xmlns:mvc="sap.ui.core.mvc"> 
+        <uxap:ObjectPageLayout id="ObjectPageLayout">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle >
+                    <uxap:expandedHeading>
+                        <FlexBox fitContainer="true"
+                                    alignItems="Center">
+                            <Title text="{products>product}"/>            
+                        </FlexBox>
+                    </uxap:expandedHeading>
+
+                    <uxap:snappedHeading>
+                        <FlexBox fitContainer="true"
+                                    alignItems="Center">
+                            <Title text="{products>product}"/>            
+                        </FlexBox>
+                    </uxap:snappedHeading>
+
+                    <uxap:expandedContent>
+                        <Title text="{products>productName}"/>
+                    </uxap:expandedContent>
+
+                    <uxap:snappedContent>
+                        <Title text="{products>productName}"/>
+                    </uxap:snappedContent>
+
+                    <uxap:actions>
+                        <Button id="edit"
+                                text="{i18n>edit}"
+                                tooltip="{i18n>edit}"
+                                type="Emphasized"
+                                press="handleEditPress"/>
+                        <Button id="delete"
+                                text="{i18n>delete}"
+                                tooltip="{i18n>delete}"
+                                type="Reject"
+                                press="handleDeletePress"/>
+                        <Button id="save"
+                                text="{i18n>save}"
+                                tooltip="{i18n>save}"
+                                type="Accept"
+                                press="handleSavePress"
+                                visible="false"/>
+                        <Button id="cancel"
+                                text="{i18n>cancel}"
+                                tooltip="{i18n>cancel}"
+                                type="Attention"
+                                press="handleCancelPress"
+                                visible="false"/>
+                        <Button 
+                                icon="sap-icon://exit-full-screen"
+                                press="toggleFullScreen"
+                                visible="{= ${view>/actionButtonsInfo/midColumn/fullScreen}}"/>
+                        <Button 
+                                icon="sap-icon://full-screen"
+                                press="toggleFullScreen" 
+                                visible="{= !${view>/actionButtonsInfo/midColumn/fullScreen}}"/>
+                        <Button 
+                                icon="sap-icon://decline"
+                                press="onCloseDetails"/>
+                    </uxap:actions>
+                </uxap:ObjectPageDynamicHeaderTitle>
+                
+            </uxap:headerTitle>
+
+            <uxap:sections>
+                <uxap:ObjectPageSection title="{i18n>productInformation}">
+                    <uxap:ObjectPageSubSection >
+                        <uxap:blocks>
+                            <FlexBox id="formInformation"
+                                     direction="Column"/>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+</mvc:View>

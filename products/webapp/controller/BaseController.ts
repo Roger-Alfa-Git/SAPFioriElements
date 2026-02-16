@@ -1,0 +1,30 @@
+import Router from "sap/ui/core/routing/Router";
+import Controller from "sap/ui/core/mvc/Controller";
+import UIComponent from "sap/ui/core/UIComponent";
+import Model from "sap/ui/model/Model";
+import View from "sap/ui/core/mvc/View";
+import ResourceModel from "sap/ui/model/resource/ResourceModel";
+import ResourceBundle from "sap/base/i18n/ResourceBundle";
+
+/**
+ * @namespace com.alfagroup.products
+ */
+
+export default class BaseController extends Controller {
+    getRouter(): Router {
+        return (this.getOwnerComponent() as UIComponent).getRouter();
+    }
+
+    getModel(name: string): Model {
+        return this.getView()?.getModel(name) as Model;
+    }
+
+    setModel(model: Model, name: string): View | undefined {
+        return this.getView()?.setModel(model, name);
+    }
+
+    getResourceBundle(): ResourceBundle {
+        return ((this.getOwnerComponent() as UIComponent).getModel("i18n") as ResourceModel)?.getResourceBundle() as ResourceBundle;
+    }
+
+}

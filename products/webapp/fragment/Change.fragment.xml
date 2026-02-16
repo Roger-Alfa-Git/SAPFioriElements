@@ -1,0 +1,103 @@
+<core:FragmentDefinition xmlns="sap.m"
+                         xmlns:core="sap.ui.core"
+                         xmlns:form="sap.ui.layout.form">
+
+                         <VBox class="sapUiSmallMargin">
+                            <form:SimpleForm id="simpleFormChange"
+                                             editable="true"
+                                             layout="ResponsiveGridLayout">
+                            
+                                <form:content >
+                                    <Label text="{i18n>product}" required="true"/>
+                                    <Input value="{
+                                        path: 'form>/product',
+                                        type: 'sap.ui.model.type.String',
+                                        constraints: {
+                                            minLenght: 7,
+                                            maxLenght: 7
+                                        }
+                                    }"/>
+
+                                    <Label text="{i18n>productName}" required="true"/>
+                                    <Input value="{
+                                        path: 'form>/productName',
+                                        type: 'sap.ui.mode.type.String',
+                                        constraints: {
+                                            minLenght: 4,
+                                            maxLenght: 40
+                                        }
+                                    }"/>
+                                    
+                                    <Label text="{i18n>description}"/>
+                                    <Input value="{form>/description}"/>
+
+                                    <Label text="{i18n>supplier}" required="true"/>
+                                    <ComboBox items="{products>/SuppliersSet}"
+                                              selectedKey="{
+                                                    path: 'form>/supplier_ID',
+                                                    type: 'sap.ui.model.type.String',
+                                                    constraints: {
+                                                        minLength: 1
+                                                    }
+                                                }">
+                                        <core:Item key="{products>ID}" text="{products>supplierName}"/>
+                                    </ComboBox>
+
+                                    <Label text="{i18n>category}" required="true"/>
+                                    <ComboBox items="{products>/VH_CategoriesSet}"
+                                              selectedKey="{
+                                                    path: 'form>/category_ID',
+                                                    type: 'sap.ui.model.type.String',
+                                                    constraints: {
+                                                        minLenght: 1
+                                                    }
+                                              }">
+                                        <core:Item key="{products>ID}" text="{products>category}"/>
+                                    </ComboBox>
+
+                                    <Label text="{i18n>sub-category}" required="true"/>
+                                    <ComboBox items="{products>/VH_SubCategoriesSet}"
+                                              selectedKey="{
+                                                path: 'form>/subCategory_ID',
+                                                type: 'sap.ui.model.type.String',
+                                                constraints: {
+                                                    minLenght: 1
+                                                }
+                                              }">
+                                        <core:Item key="{products>ID}" text="{products>subCategory}"/>
+                                    </ComboBox>
+
+                                    <Label text="{i18n>stock}" required="true"/>
+                                    <ComboBox items="{products>/VH_Stock}"
+                                              selectedKey="{
+                                                path: 'form>/stock_code',
+                                                type: 'sap.ui.model.type.String',
+                                                constraints: {
+                                                    minLenght: 1
+                                                }}">
+                                        <core:Item key="{products>code}" text="{products>name}"/>
+                                    </ComboBox>
+
+                                    <Label text="{i18n>rating}" required="true"/>
+                                    <RatingIndicator value="{
+                                                        path: 'form>/rating',
+                                                        type: 'sap.ui.model.type.Integer',
+                                                        constraints: {
+                                                            minimum: 1
+                                                        }}"/>
+
+                                    <Label text="{i18n>price}"/>
+                                    <Input value="{
+                                                    path: 'form>/price',
+                                                    type: 'sap.ui.model.type.Float',
+                                                    constraints: {
+                                                        minimum: 1
+                                                    }
+                                                }" description="{form>/currency}"/>
+
+                                </form:content >
+                            
+                            </form:SimpleForm>
+                         </VBox>
+
+</core:FragmentDefinition>
