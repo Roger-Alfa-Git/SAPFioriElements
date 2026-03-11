@@ -1,0 +1,136 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "productsflexibleprogrammingmodel",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:fpm",
+      "version": "1.20.3",
+      "toolsId": "87fa138a-1774-47bd-a991-b7ca99923672"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/alfa-group/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.01"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "productsflexibleprogrammingmodel.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "name": "ProductsSetMain",
+          "pattern": ":?query:",
+          "target": "ProductsSetMain"
+        },
+        {
+          "name": "ProductsSetObjectPage",
+          "pattern": "ProductsSet({ProductsSetKey}):?query:",
+          "target": "ProductsSetObjectPage"
+        }
+      ],
+      "targets": {
+        "ProductsSetMain": {
+          "type": "Component",
+          "id": "ProductsSetMain",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "navigation": {
+                "ProductsSet": {
+                  "detail": {
+                    "route": "ProductsSetObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/ProductsSet",
+              "viewName": "productsflexibleprogrammingmodel.ext.main.Main"
+            }
+          }
+        },
+        "ProductsSetObjectPage": {
+          "type": "Component",
+          "id": "ProductsSetObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/ProductsSet"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

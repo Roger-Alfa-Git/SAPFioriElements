@@ -1,0 +1,303 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Measures.V1.xml">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="Core"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="/odata/v4/product-srv/$metadata">
+        <edmx:Include Namespace="AlfaGroup"/>
+    </edmx:Reference>
+
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+            <Annotations Target="AlfaGroup.ProductsSet">
+
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>currency_code</PropertyPath>
+                    </Collection>
+                </Annotation>
+
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="{@i18n>product}"/>
+                        <PropertyValue Property="TypeNamePlural" String="{@i18n>appTitle}"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="productName"/>
+                            </Record>
+                        </PropertyValue>
+                        <PropertyValue Property="Description">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="product"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.LineItem" >
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="product"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="productName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="description"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="price"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <Annotation Term="UI.FieldGroup" Qualifier="ProductInformation">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="product"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="productName"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="description"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Value" Path="price"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.Facets" >
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#ProductInformation"/>
+                            <PropertyValue Property="Label" String="{@i18n>productInformation}"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+            </Annotations>
+
+            <Annotations Target="AlfaGroup.EntityContainer/ProductsSet">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record Type="Capabilities.FilterRestrictionsType">
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record Type="Capabilities.FilterExpressionRestrictionType">
+                                    <PropertyValue Property="Property" PropertyPath="product"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                                <Record Type="Capabilities.FilterExpressionRestrictionType">
+                                    <PropertyValue Property="Property" PropertyPath="productName"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.DraftRoot">
+                    <Record Type="Common.DraftRootType">
+                        <PropertyValue Property="ActivationAction" String="AlfaGroup.draftActivate"/>
+                        <PropertyValue Property="EditAction" String="AlfaGroup.draftEdit"/>
+                        <PropertyValue Property="PreparationAction" String="AlfaGroup.draftPrepare"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/product">
+                <Annotation Term="Common.Label" String="{@i18n>product}"/>
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/productName">
+                <Annotation Term="Common.Label" String="{@i18n>productName}" />
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/description">
+                <Annotation Term="UI.MultiLineText" Bool="true" />
+                <Annotation Term="Common.Label" String="{@i18n>description}" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/price">
+                <Annotation Term="Measures.Unit" Path="currency_code" />
+                <Annotation Term="Common.Label" String="{@i18n>price}" />
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/currency">
+                <Annotation Term="Common.Label" String="{@i18n>currency}" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/currency_code">
+                <Annotation Term="Common.IsUnit" Bool="true" />
+                <Annotation Term="Common.Label" String="{@i18n>currency}" />
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="{@i18n>currency}" />
+                        <PropertyValue Property="CollectionPath" String="VH_CurrenciesSet" />
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="currency_code" />
+                                    <PropertyValue Property="ValueListProperty" String="code" />
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="name" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/IsActiveEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/HasActiveEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/HasDraftEntity">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/DraftAdministrativeData">
+                <Annotation Term="UI.Hidden" Bool="true" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.ProductsSet/DraftMessages">
+                <Annotation Term="Core.Computed" Bool="true" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet">
+                <Annotation Term="UI.Identification">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="name" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AlfaGroup.EntityContainer/VH_CurrenciesSet">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet/name">
+                <Annotation Term="Common.Label" String="{@i18n>nombre}" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet/descr">
+                <Annotation Term="Common.Label" String="{@i18n>descripcin}" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet/code">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="usd" />
+                            <PropertyValue Property="Value" String="USD" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="eur" />
+                            <PropertyValue Property="Value" String="EUR" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="cop" />
+                            <PropertyValue Property="Value" String="COP" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData">
+                <Annotation Term="Common.Label" String="Datos administrativos en borrador" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/DraftUUID">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador (ID técnico)" />
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/CreationDateTime">
+                <Annotation Term="Common.Label" String="Borrador creado el" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/CreatedByUser">
+                <Annotation Term="Common.Label" String="Borrador creado por" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/DraftIsCreatedByMe">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador creado por mí" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/LastChangeDateTime">
+                <Annotation Term="Common.Label" String="Fecha del último cambio en borrador" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/LastChangedByUser">
+                <Annotation Term="Common.Label" String="Autor del último cambio en borrador" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/InProcessByUser">
+                <Annotation Term="Common.Label" String="Borrador en proceso por" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.DraftAdministrativeData/DraftIsProcessedByMe">
+                <Annotation Term="UI.Hidden" Bool="true" />
+                <Annotation Term="Common.Label" String="Borrador en proceso por mí" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet_texts/locale">
+                <Annotation Term="Common.Label" String="Código de idioma" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet_texts/name">
+                <Annotation Term="Common.Label" String="Nombre" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet_texts/descr">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="AlfaGroup.VH_CurrenciesSet_texts/code">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="usd" />
+                            <PropertyValue Property="Value" String="USD" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="eur" />
+                            <PropertyValue Property="Value" String="EUR" />
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="cop" />
+                            <PropertyValue Property="Value" String="COP" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+        </Schema>
+    </edmx:DataServices>
+
+</edmx:Edmx>

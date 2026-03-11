@@ -1,0 +1,158 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "productsxmlannotations",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.3",
+      "toolsId": "33c82e04-6d27-4e52-9437-9b6cc17fa4ce"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/alfa-group/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotations-products"
+          ],
+          "odataVersion": "4.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "annotations-products": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation-products.xml",
+        "settings": {
+          "odataVersion": "4.0",
+          "localUri": "annotations/annotation-products.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "productsxmlannotations.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "ignoreAnnotationsFromMetadata": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ProductsSetList",
+          "target": "ProductsSetList"
+        },
+        {
+          "pattern": "ProductsSet({key}):?query:",
+          "name": "ProductsSetObjectPage",
+          "target": "ProductsSetObjectPage"
+        }
+      ],
+      "targets": {
+        "ProductsSetList": {
+          "type": "Component",
+          "id": "ProductsSetList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ProductsSet",
+              "variantManagement": "Page",
+              "navigation": {
+                "ProductsSet": {
+                  "detail": {
+                    "route": "ProductsSetObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ProductsSetObjectPage": {
+          "type": "Component",
+          "id": "ProductsSetObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ProductsSet"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
