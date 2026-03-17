@@ -1,0 +1,92 @@
+<mvc:View
+    controllerName="com.alfagroup.products.ext.view.Details"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+    xmlns:uxap="sap.uxap"
+    modelContextChange="onModelContextChange"
+>
+    <uxap:ObjectPageLayout
+        id="objectPageLayout"
+        showFooter="{= !${IsActiveEntity}}"
+    >
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle id="objectPageHeader">
+                <uxap:expandedHeading>
+                    <Title
+                        id="productName"
+                        text="{productName}"
+                        wrapping="true"
+                    />
+                </uxap:expandedHeading>
+                <uxap:expandedContent>
+                    <Text
+                        id="product"
+                        text="{product}"
+                    />
+                </uxap:expandedContent>
+                <uxap:actions>
+                    <Button
+                        id="edit"
+                        type="Emphasized"
+                        class="sapUiSmallMarginEnd"
+                        text="{i18n>edit}"
+                        tooltip="{i18n>edit}"
+                        press="onEditPress"
+                        visible="{=${IsActiveEntity}}"
+                        width="4rem"
+                    />
+                    <Button
+                        id="delete"
+                        text="{i18n>delete}"
+                        tooltip="{i18n>delete}"
+                        press="onDeletePress"
+                        width="4rem"
+                    />
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+        <uxap:sections>
+            <uxap:ObjectPageSection
+                id="objectPageSelection"
+                title="{i18n>productInformation}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="subSection">
+                        <uxap:blocks>
+                            <macros:Form
+                                id="productInformation"
+                                metaPath="@com.sap.vocabularies.UI.v1.FieldGroup#GeneratedGroup"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+
+        <uxap:footer>
+            <Toolbar id="toolbar">
+                <ToolbarSpacer id="toolbarSpacer" />
+                <Button
+                    id="save"
+                    type="Emphasized"
+                    class="sapUiSmallMarginEnd"
+                    text="{i18n>save}"
+                    tooltip="{i18n>save}"
+                    press="onSavePress"
+                    width="4rem"
+                />
+                <Button
+                    id="cancel"
+                    type="Emphasized"
+                    class="sapUiSmallMarginEnd"
+                    text="{i18n>cancel}"
+                    tooltip="{i18n>cancel}"
+                    press="onCancelPress"
+                    width="4rem"
+                />
+            </Toolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+</mvc:View>

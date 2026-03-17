@@ -1,0 +1,49 @@
+<mvc:View
+    controllerName="com.alfagroup.products.ext.main.Main"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:uxap="sap.uxap"
+    xmlns:macros="sap.fe.macros"
+    xmlns:table="sap.fe.macros.table"
+>
+    <f:DynamicPage id="DynamicPage">
+        <f:title>
+            <f:DynamicPageTitle id="dynamicPageTitle">
+                <f:heading>
+                    <Title
+                        id="title"
+                        text="{i18n>MainTitle}"
+                        wrapping="true"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader id="dynamicPageHeader">
+                <macros:FilterBar
+                    id="filter"
+                    metaPath="@com.sap.vocabularies.UI.v1.SelectionFields"
+                />
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <macros:Table
+                id="table"
+                metaPath="@com.sap.vocabularies.UI.v1.LineItem"
+                filterBar="filter"
+            >
+                <macros:actions>
+                    <table:Action
+                        id="create"
+                        text="{i18n>create}"
+                        press="onCreatePress"
+                    />
+                </macros:actions>
+            </macros:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
