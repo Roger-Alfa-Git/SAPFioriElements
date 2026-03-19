@@ -1,0 +1,28 @@
+{
+  "generationParameters": {
+    "generationDate": "Wed Mar 18 2026 22:49:55 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://159.65.96.144:8001/odata/v4/logali-group/",
+    "appName": "legal_guardians2",
+    "appTitle": "Legal Guardians 2",
+    "appDescription": "Legal Guardians 2",
+    "appNamespace": "com.alfagroup",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.15",
+    "enableEslint": true,
+    "enableTypeScript": true,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.21.0",
+    "template": "Custom Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "LegalGuardiansSet"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

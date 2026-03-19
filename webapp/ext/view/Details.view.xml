@@ -1,0 +1,166 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:macros="sap.fe.macros"
+    modelContextChange="onModelContextChange"
+    controllerName="com.alfagroup.legalguardians2.ext.view.Details"
+>
+    <uxap:ObjectPageLayout
+        id="objectPageLayout"
+        showFooter="{= ${IsActiveEntity} === true? false : true}"
+    >
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle
+                id="objectPageDynamicHeaderTitle"
+            >
+                <uxap:expandedHeading>
+                    <Title
+                        id="title"
+                        text="{fullName}"
+                    />
+                </uxap:expandedHeading>
+
+                <uxap:expandedContent>
+                    <Text
+                        id="text"
+                        text="{numberDocument}"
+                    />
+                </uxap:expandedContent>
+                <uxap:actions>
+                    <Button
+                        id="edit"
+                        type="Emphasized"
+                        class="sapUiSmallMarginEnd"
+                        text="{i18n>edit}"
+                        tooltip="{i18n>edit}"
+                        press="onEditPress"
+                        width="4rem"
+                    />
+                    <Button
+                        id="delete"
+                        text="{i18n>delete}"
+                        tooltip="{i18n>delete}"
+                        press="onDeletePress"
+                        width="4rem"
+                    />
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:sections>
+            <uxap:ObjectPageSection
+                id="objectPageSectionA"
+                title="{i18n>personalInformation}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        id="subSectionPersonalInformation"
+                        title="{i18n>personalInformation}"
+                    >
+                        <uxap:blocks>
+                            <macros:Form
+                                id="personalInformation"
+                                metaPath="/LegalGuardiansSet/@UI.FieldGroup"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                    <uxap:ObjectPageSubSection
+                        id="subSectionAddressInformation"
+                        title="{i18n>addressInformation}"
+                    >
+                        <uxap:blocks>
+                            <macros:Form
+                                id="addressInformation"
+                                metaPath="address/@com.sap.vocabularies.UI.v1.FieldGroup#AddressInformation"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                    <uxap:ObjectPageSubSection
+                        id="subSectionContactInformation"
+                        title="{i18n>contactInformation}"
+                    >
+                        <uxap:blocks>
+                            <macros:Form
+                                id="contactInformation"
+                                metaPath="contact/@com.sap.vocabularies.UI.v1.FieldGroup#ContactInformation"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection
+                id="objectPageSectionB"
+                title="{i18n>emergencyContacts}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="subSectionEmergencyContacts">
+                        <uxap:blocks>
+                            <macros:Table
+                                id="emergencyContacts"
+                                metaPath="toContacts/@com.sap.vocabularies.UI.v1.LineItem"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection
+                id="objectPageSectionC"
+                title="{i18n>patients}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="subSectionPatients">
+                        <uxap:blocks>
+                            <macros:Table
+                                id="patients"
+                                metaPath="toPatients/@com.sap.vocabularies.UI.v1.LineItem"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection
+                id="objectPageSectionD"
+                title="{i18n>attachments}"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="subSectionAttachments">
+                        <uxap:blocks>
+                            <macros:Table
+                                id="attachments"
+                                metaPath="attachments/@com.sap.vocabularies.UI.v1.LineItem"
+                            />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+
+        <uxap:footer>
+            <Toolbar id="toolbar">
+                <ToolbarSpacer id="toolbarSpacer" />
+                <Button
+                    id="save"
+                    type="Emphasized"
+                    class="sapUiSmallMarginEnd"
+                    text="{i18n>save}"
+                    tooltip="{i18n>save}"
+                    press="onSavePress"
+                    width="4rem"
+                />
+
+                <Button
+                    id="cancel"
+                    text="{i18n>cancel}"
+                    tooltip="{i18n>cancel}"
+                    press="onCancelPress"
+                    width="4rem"
+                />
+            </Toolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+</mvc:View>

@@ -1,0 +1,56 @@
+<mvc:View
+    xmlns:table="sap.fe.macros.table"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:macros="sap.fe.macros"
+    controllerName="com.alfagroup.legalguardians2.ext.view.Main"
+>
+    <f:DynamicPage id="dynamicPage">
+        <f:title>
+            <f:DynamicPageTitle id="dynamicPageTitle">
+                <f:heading>
+                    <Title
+                        id="mainTitle"
+                        text="{i18n>MainTitle}"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader id="dynamicPageHeader">
+                <macros:FilterBar
+                    id="filterBar"
+                    metaPath="@com.sap.vocabularies.UI.v1.SelectionFields"
+                />
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <macros:Table
+                id="table"
+                metaPath="@com.sap.vocabularies.UI.v1.LineItem"
+                filterBar="filterBar"
+                selectionChange="onSelectionChange"
+            >
+                <macros:actions>
+                    <table:Action
+                        id="create"
+                        text="{i18n>create}"
+                        press="onCreatePress"
+                        placement="After"
+                    />
+
+                    <table:Action
+                        id="deleteAll"
+                        text="{i18n>delete}"
+                        press="onDeletePress"
+                        placement="After"
+                    />
+                </macros:actions>
+            </macros:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
