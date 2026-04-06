@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="com.alfagroup.therapists.ext.view.Main"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:macros="sap.fe.macros"
+>
+    <f:DynamicPage id="dynamicPage">
+        <f:title>
+            <f:DynamicPageTitle id="dynamicPageTitle">
+                <f:heading>
+                    <Title
+                        id="mainTitle"
+                        text="{i18n>appTitle}"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader id="dynamicPageHeader">
+                <macros:FilterBar
+                    id="filter"
+                    metaPath="@com.sap.vocabularies.UI.v1.SelectionFields"
+                />
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <macros:Table
+                id="table"
+                metaPath="@com.sap.vocabularies.UI.v1.LineItem"
+                filterBar="filter"
+            />
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,192 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "com.alfagroup.therapists",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:fpm",
+      "version": "1.21.0",
+      "toolsId": "cbaff244-5e8c-4dc0-890a-06a345d09b10"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/odata/v4/logali-group/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.136.15",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.alfagroup.therapists.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "name": "TherapistsSetMain",
+          "pattern": ":?query:",
+          "target": "TherapistsSetMain"
+        },
+        {
+          "name": "TherapistsSetObjectPage",
+          "pattern": "TherapistsSet({TherapistsSetKey}):?query:",
+          "target": "TherapistsSetObjectPage"
+        },
+        {
+          "name": "AppointmentsSetAppointmentsPage",
+          "pattern": "TherapistsSet(ID={TherapistsSetKey},IsActiveEntity={boolean1})/toAppointments(ID={toAppointmentsKey},IsActiveEntity={boolean2}):?query:",
+          "target": "AppointmentsSetAppointmentsPage"
+        }
+      ],
+      "targets": {
+        "TherapistsSetMain": {
+          "type": "Component",
+          "id": "TherapistsSetMain",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "navigation": {
+                "TherapistsSet": {
+                  "detail": {
+                    "route": "TherapistsSetObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/TherapistsSet",
+              "viewName": "com.alfagroup.therapists.ext.view.Main"
+            }
+          }
+        },
+        "TherapistsSetObjectPage": {
+          "type": "Component",
+          "id": "TherapistsSetObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {
+                "toAppointments": {
+                  "detail": {
+                    "route": "AppointmentsSetAppointmentsPage"
+                  }
+                }
+              },
+              "contextPath": "/TherapistsSet",
+              "content": {
+                "body": {
+                  "sections": {
+                    "PlanningCalender": {
+                      "template": "com.alfagroup.therapists.ext.fragment.PlanningCalender",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "toAppointments::LineItem"
+                      },
+                      "title": "{i18n>planningCalender}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "AppointmentsSetAppointmentsPage": {
+          "type": "Component",
+          "id": "AppointmentsSetAppointmentsPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/TherapistsSet/toAppointments",
+              "viewName": "com.alfagroup.therapists.ext.view.Appointments"
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "com.alfagroup.therapists.ext.controller.ObjectPage"
+          }
+        }
+      }
+    }
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

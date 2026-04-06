@@ -1,0 +1,52 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Dialog id="form" title="{i18n>createAnAppointment}" >
+        <form:SimpleForm id="simpleForm">
+            <form:content>
+                <Label id="labelPatient" text="{i18n>patient}" required="true" />
+                <ComboBox id="comboBoxPatient" items="/PatientsSet" selectedKey="{form>/patient_ID}" >
+                    <core:Item key="{ID}" text="{fullName}" />
+                </ComboBox>
+
+                <Label id="labelTypeAppointment" text="{i18n>typeAppointment}" required="true" />
+                <ComboBox id="comboBoxTypeAppointment" items="{/VH_TypesAppointments}" selectedKey="{form>/type_ID}" >
+                    <core:Item key="{ID}" text="{type}" />
+                </ComboBox>
+
+                <Label id="labelTitle" text="{i18n>title}" required="true" />
+                <Input id="inputTitle" value="{form>/title}" />
+
+                <Label id="labelDescription" text="{i18n>description}" required="false" />
+                <TextArea id="textAreaDescription" value="{form>/description}" />
+
+                <Label id="labelBeginDate" text="{i18n>beginDate}" required="true" />
+                <DatePicker id="datePickerBeginDate" dateValue="{form>/beginDate}" valueFormat="yyyy-MM-dd" change="onChangeDate"/>
+
+                <Label id="labelEndDate" text="{i18n>endDate}" required="true" />
+                <DatePicker id="datePickerEndDate" enabled="false" dateValue="{form>/endDate}" />
+
+                <Label id="labelBlock" text="{i18n>block}" required="true" />
+                <ComboBox id="comboBoxBlock" items="{/VH_Blocks}" selectedKey="{form>/block_ID}" change="onChangeBlock" showSecondaryValues="true">
+                    <core:ListItem key="{ID}" text="{block}" additionalText="{timeText}" />
+                </ComboBox>
+
+                <Label id="labelBeginTime" text="{i18n>beginTime}" required="true" />
+                <Input id="inputBeginTime" value="{form>/beginTime}" enabled="false" />
+
+                <Label id="labelEndTime" text="{i18n>endTime}" required="true" />
+                <Input id="inputEndTime" value="{form>/endTime}" enabled="false" />
+            </form:content>
+        </form:SimpleForm>
+
+        <beginButton>
+            <Button id="save" text="{i18n>create}" tooltip="{i18n>create}" type="Emphasized" press="onCreatePress" width="6rem"/>
+        </beginButton>
+
+        <endButton>
+            <Button id="cancel" text="{i18n>cancel}" tooltip="{i18n>cancel}" type="Emphasized" press="onCancelPress" width="6rem"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
